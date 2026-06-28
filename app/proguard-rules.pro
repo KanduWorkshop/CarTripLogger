@@ -1,0 +1,5 @@
+-keep class com.cartrip.logger.model.** { *; }
+-keep class com.google.api.** { *; }
+-keep class com.google.gson.** { *; }
+-keepattributes Signature
+-keepattributes *Annotation*

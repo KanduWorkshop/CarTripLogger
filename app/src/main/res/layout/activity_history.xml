@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_dark">
+
+    <TextView
+        android:id="@+id/tv_total_km"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:text="Loading…"
+        android:textColor="@color/accent_teal"
+        android:textSize="15sp"
+        android:background="@color/surface_dark" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_trips"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="8dp"
+        android:clipToPadding="false" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_export_csv"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Export CSV / Share"
+        android:textSize="16sp"
+        app:backgroundTint="@color/accent_teal"
+        android:textColor="@color/bg_dark"
+        android:layout_margin="16dp"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        app:cornerRadius="10dp" />
+
+</LinearLayout>

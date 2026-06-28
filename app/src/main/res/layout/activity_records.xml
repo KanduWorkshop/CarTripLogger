@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg_dark">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:padding="12dp" android:background="@color/surface_dark">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_add_fuel"
+            android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+            android:text="+ Fuel" android:textSize="14sp"
+            app:backgroundTint="@color/accent_teal" android:textColor="@color/bg_dark"
+            android:layout_marginEnd="6dp"
+            xmlns:app="http://schemas.android.com/apk/res-auto" app:cornerRadius="10dp"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_add_maint"
+            android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+            android:text="+ Maintenance" android:textSize="14sp"
+            app:backgroundTint="@color/surface_dark" android:textColor="@color/accent_teal"
+            app:strokeColor="@color/accent_teal" app:strokeWidth="1dp"
+            android:layout_marginStart="6dp"
+            xmlns:app2="http://schemas.android.com/apk/res-auto" app:cornerRadius="10dp"/>
+    </LinearLayout>
+
+    <TextView android:id="@+id/tv_empty"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="No records yet — add a fuel fill-up or maintenance entry above"
+        android:textColor="@color/text_secondary" android:textSize="14sp"
+        android:gravity="center" android:padding="32dp" android:visibility="gone"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_records"
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:padding="8dp" android:clipToPadding="false"/>
+</LinearLayout>

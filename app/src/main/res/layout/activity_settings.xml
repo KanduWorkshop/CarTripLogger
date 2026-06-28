@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+
+        <!-- SYNC SECTION -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="SYNC" android:textColor="@color/accent_teal" android:textSize="12sp"
+            android:textAllCaps="true" android:letterSpacing="0.1" android:layout_marginBottom="8dp"/>
+
+        <androidx.cardview.widget.CardView android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginBottom="20dp"
+            app:cardBackgroundColor="@color/surface_dark" app:cardCornerRadius="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="4dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                    android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="16dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:text="Sync on save" android:textColor="@color/text_primary" android:textSize="15sp"/>
+                    <androidx.appcompat.widget.SwitchCompat android:id="@+id/switch_sync_on_save"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2A2D3A"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                    android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="16dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:text="Sync on network connect" android:textColor="@color/text_primary" android:textSize="15sp"/>
+                    <androidx.appcompat.widget.SwitchCompat android:id="@+id/switch_sync_on_network"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2A2D3A"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                    android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="16dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:text="Background sync interval" android:textColor="@color/text_primary" android:textSize="15sp"/>
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="140dp" android:layout_height="wrap_content"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                        app:boxStrokeColor="@color/accent_teal">
+                        <AutoCompleteTextView android:id="@+id/spinner_sync_interval"
+                            android:layout_width="match_parent" android:layout_height="44dp"
+                            android:inputType="none" android:textColor="@color/text_primary" android:textSize="13sp" android:padding="10dp"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2A2D3A"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                    android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="16dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:text="Stale sync warning" android:textColor="@color/text_primary" android:textSize="15sp"/>
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="120dp" android:layout_height="wrap_content"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                        app:boxStrokeColor="@color/accent_teal">
+                        <AutoCompleteTextView android:id="@+id/spinner_stale_days"
+                            android:layout_width="match_parent" android:layout_height="44dp"
+                            android:inputType="none" android:textColor="@color/text_primary" android:textSize="13sp" android:padding="10dp"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2A2D3A"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+                    android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="16dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:text="Show sync notifications" android:textColor="@color/text_primary" android:textSize="15sp"/>
+                    <androidx.appcompat.widget.SwitchCompat android:id="@+id/switch_sync_notif"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_save_sync_settings"
+            android:layout_width="match_parent" android:layout_height="48dp"
+            android:text="Save Sync Settings" android:textSize="15sp"
+            app:backgroundTint="@color/accent_teal" android:textColor="@color/bg_dark"
+            app:cornerRadius="10dp" android:layout_marginBottom="28dp"/>
+
+        <!-- PURPOSES SECTION -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="TRIP PURPOSES" android:textColor="@color/accent_teal" android:textSize="12sp"
+            android:textAllCaps="true" android:letterSpacing="0.1" android:layout_marginBottom="8dp"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_purposes"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@color/surface_dark" android:layout_marginBottom="12dp"
+            android:nestedScrollingEnabled="false"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            app:boxStrokeColor="@color/accent_teal" app:hint="New purpose label"
+            android:layout_marginBottom="10dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_new_purpose" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="textCapSentences"
+                android:textColor="@color/text_primary" android:textSize="15sp" android:padding="14dp"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="10dp">
+            <Button android:id="@+id/btn_cat_business" android:layout_width="0dp" android:layout_height="40dp"
+                android:layout_weight="1" android:text="Business" android:textSize="12sp"
+                android:background="@drawable/bg_info_card" android:textColor="@color/accent_teal"
+                android:layout_marginEnd="4dp"/>
+            <Button android:id="@+id/btn_cat_personal" android:layout_width="0dp" android:layout_height="40dp"
+                android:layout_weight="1" android:text="Personal" android:textSize="12sp"
+                android:background="@drawable/bg_info_card" android:textColor="@color/text_secondary"
+                android:layout_marginStart="4dp" android:layout_marginEnd="4dp"/>
+            <Button android:id="@+id/btn_cat_medical" android:layout_width="0dp" android:layout_height="40dp"
+                android:layout_weight="1" android:text="Medical" android:textSize="12sp"
+                android:background="@drawable/bg_info_card" android:textColor="@color/text_secondary"
+                android:layout_marginStart="4dp"/>
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_add_purpose"
+            android:layout_width="match_parent" android:layout_height="48dp"
+            android:text="+ Add Purpose" android:textSize="15sp"
+            app:backgroundTint="@color/surface_dark" android:textColor="@color/accent_teal"
+            app:strokeColor="@color/accent_teal" app:strokeWidth="1dp"
+            app:cornerRadius="10dp" android:layout_marginBottom="28dp"/>
+
+        <!-- GOOGLE SHEETS SECTION -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="GOOGLE SHEETS" android:textColor="@color/accent_teal" android:textSize="12sp"
+            android:textAllCaps="true" android:letterSpacing="0.1" android:layout_marginBottom="8dp"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            app:boxStrokeColor="@color/accent_teal" app:hint="Spreadsheet ID"
+            android:layout_marginBottom="12dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_spreadsheet_id" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="text"
+                android:textColor="@color/text_primary" android:textSize="14sp" android:padding="14dp"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            app:boxStrokeColor="@color/accent_teal" app:hint="Sheet tab name"
+            android:layout_marginBottom="12dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_sheet_name" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="text"
+                android:textColor="@color/text_primary" android:textSize="15sp" android:padding="14dp"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_save_sheets_settings"
+            android:layout_width="match_parent" android:layout_height="48dp"
+            android:text="Save Sheets Settings" android:textSize="15sp"
+            app:backgroundTint="@color/accent_teal" android:textColor="@color/bg_dark"
+            app:cornerRadius="10dp" android:layout_marginBottom="32dp"/>
+
+    </LinearLayout>
+</ScrollView>

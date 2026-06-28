@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@color/surface_dark">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+
+        <!-- Tab row -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="20dp">
+            <Button android:id="@+id/tab_fuel"
+                android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+                android:text="⛽ Fuel" android:textSize="14sp"
+                android:background="@drawable/bg_info_card" android:textColor="@color/accent_teal"
+                android:layout_marginEnd="6dp"/>
+            <Button android:id="@+id/tab_maint"
+                android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+                android:text="🔧 Maintenance" android:textSize="14sp"
+                android:background="@drawable/bg_info_card" android:textColor="@color/text_secondary"
+                android:layout_marginStart="6dp"/>
+        </LinearLayout>
+
+        <!-- Shared: date -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Date" android:textColor="@color/text_secondary" android:textSize="12sp"
+            android:textAllCaps="true" android:letterSpacing="0.08" android:layout_marginBottom="6dp"/>
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            app:boxStrokeColor="@color/accent_teal" android:layout_marginBottom="16dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_date" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="date"
+                android:textColor="@color/text_primary" android:textSize="15sp" android:padding="14dp"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Shared: odometer -->
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Odometer (KM)" android:textColor="@color/text_secondary" android:textSize="12sp"
+            android:textAllCaps="true" android:letterSpacing="0.08" android:layout_marginBottom="6dp"/>
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            app:boxStrokeColor="@color/accent_teal" android:layout_marginBottom="20dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_odometer" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="numberDecimal"
+                android:textColor="@color/text_primary" android:textSize="22sp" android:padding="14dp"
+                android:hint="e.g. 45230"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- FUEL FIELDS -->
+        <LinearLayout android:id="@+id/layout_fuel" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="16dp">
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:boxStrokeColor="@color/accent_teal" app:hint="Litres" android:layout_marginEnd="8dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_litres" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:inputType="numberDecimal"
+                        android:textColor="@color/text_primary" android:textSize="18sp" android:padding="14dp"/>
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:boxStrokeColor="@color/accent_teal" app:hint="$/L" android:layout_marginStart="8dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_price_per_litre" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:inputType="numberDecimal"
+                        android:textColor="@color/text_primary" android:textSize="18sp" android:padding="14dp"/>
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+            <TextView android:id="@+id/tv_fuel_total"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Total: —" android:textColor="@color/accent_teal" android:textSize="18sp"
+                android:gravity="center" android:layout_marginBottom="16dp"/>
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/accent_teal" app:hint="Station (optional)"
+                android:layout_marginBottom="16dp">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_station" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:inputType="text"
+                    android:textColor="@color/text_primary" android:textSize="15sp" android:padding="14dp"/>
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+        <!-- MAINTENANCE FIELDS -->
+        <LinearLayout android:id="@+id/layout_maint" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                app:boxStrokeColor="@color/accent_teal" app:hint="Service type"
+                android:layout_marginBottom="16dp">
+                <AutoCompleteTextView android:id="@+id/spinner_service_type"
+                    android:layout_width="match_parent" android:layout_height="56dp"
+                    android:inputType="none" android:textColor="@color/text_primary" android:textSize="15sp"
+                    android:padding="14dp"/>
+            </com.google.android.material.textfield.TextInputLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="16dp">
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:boxStrokeColor="@color/accent_teal" app:hint="Cost ($)" android:layout_marginEnd="8dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_service_cost" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:inputType="numberDecimal"
+                        android:textColor="@color/text_primary" android:textSize="16sp" android:padding="14dp"/>
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    app:boxStrokeColor="@color/accent_teal" app:hint="Next KM" android:layout_marginStart="8dp">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/et_next_service" android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:inputType="numberDecimal"
+                        android:textColor="@color/text_primary" android:textSize="16sp" android:padding="14dp"/>
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                app:boxStrokeColor="@color/accent_teal" app:hint="Notes (optional)"
+                android:layout_marginBottom="16dp">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_maint_notes" android:layout_width="match_parent"
+                    android:layout_height="80dp" android:inputType="textMultiLine" android:gravity="top"
+                    android:textColor="@color/text_primary" android:textSize="15sp" android:padding="14dp"/>
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_save"
+            android:layout_width="match_parent" android:layout_height="60dp"
+            android:text="Save" android:textSize="18sp" android:textStyle="bold"
+            app:backgroundTint="@color/accent_teal" android:textColor="@color/bg_dark"
+            app:cornerRadius="12dp" android:layout_marginTop="8dp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_delete"
+            android:layout_width="match_parent" android:layout_height="48dp"
+            android:text="Delete record" android:textSize="14sp"
+            app:backgroundTint="@android:color/transparent"
+            android:textColor="#FF6B6B"
+            app:strokeColor="#FF6B6B44" app:strokeWidth="1dp"
+            app:cornerRadius="10dp" android:layout_marginTop="8dp"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+</ScrollView>

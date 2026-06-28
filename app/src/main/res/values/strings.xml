@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Car Trip Logger</string>
+    <string name="save_trip">Save Trip</string>
+    <string name="synced">Synced</string>
+    <string name="pending">pending</string>
+
+    <!-- Default purposes seeded on first launch -->
+    <string-array name="default_purposes">
+        <item>Business — Client Visit|business</item>
+        <item>Business — Office|business</item>
+        <item>Business — Conference / Event|business</item>
+        <item>Business — Site Inspection|business</item>
+        <item>Business — Delivery / Pickup|business</item>
+        <item>Business — Other|business</item>
+        <item>Medical|medical</item>
+        <item>Personal|personal</item>
+    </string-array>
+
+    <string-array name="service_types">
+        <item>Oil &amp; Filter Change</item>
+        <item>Tyre Rotation</item>
+        <item>New Tyres</item>
+        <item>Brake Service</item>
+        <item>Battery Replacement</item>
+        <item>Air Filter</item>
+        <item>Spark Plugs</item>
+        <item>Windscreen</item>
+        <item>Registration</item>
+        <item>General Service</item>
+        <item>Other</item>
+    </string-array>
+</resources>
